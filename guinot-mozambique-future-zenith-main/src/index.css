@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Guinot Mozambique Design System - Ultra Sophisticated 2030 Vision
+All colors, gradients, fonts, etc for premium beauty brand experience.
+Colors in HSL format for maximum flexibility.
+*/
+
+@layer base {
+  :root {
+    /* Guinot Brand Colors - Sophisticated Red Palette */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Primary - Guinot's signature red with luxury variations */
+    --primary: 0 84% 45%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 0 84% 55%;
+    --primary-dark: 0 84% 35%;
+
+    /* Secondary - Sophisticated neutrals */
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 20%;
+    --secondary-dark: 0 0% 85%;
+
+    /* Muted tones for elegant backgrounds */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Accent colors for premium details */
+    --accent: 340 60% 50%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Luxury gold for premium elements */
+    --luxury: 45 100% 60%;
+    --luxury-foreground: 0 0% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 0 84% 45%;
+
+    --radius: 1rem;
+
+    /* Premium Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 100%);
+    --gradient-luxury: linear-gradient(135deg, hsl(var(--luxury)) 0%, hsl(var(--accent)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-dark)) 0%, hsl(var(--primary)) 50%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.9) 0%, hsl(0 0% 98% / 0.8) 100%);
+
+    /* Sophisticated Shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(var(--primary) / 0.25);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.1);
+    --shadow-elevated: 0 20px 40px -15px hsl(var(--primary) / 0.15);
+
+    /* Animations */
+    --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 84% 55%;
+    --primary-foreground: 0 0% 4%;
+    --primary-light: 0 84% 65%;
+    --primary-dark: 0 84% 45%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 90%;
+    --secondary-dark: 0 0% 8%;
+
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 340 60% 60%;
+    --accent-foreground: 0 0% 4%;
+
+    --luxury: 45 100% 70%;
+    --luxury-foreground: 0 0% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 12%;
+    --ring: 0 84% 55%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary-dark)) 0%, hsl(var(--primary)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 4%) 0%, hsl(var(--primary-dark)) 50%, hsl(var(--accent)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 6% / 0.9) 0%, hsl(0 0% 8% / 0.8) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "liga", "kern";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  /* Luxury animations */
+  .animate-luxury-fade-in {
+    animation: luxuryFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-luxury-scale {
+    animation: luxuryScale 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-luxury-slide-up {
+    animation: luxurySlideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Hover effects */
+  .hover-luxury {
+    @apply transition-all duration-500 hover:scale-105 hover:shadow-[var(--shadow-luxury)];
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_30px_hsl(var(--primary)/0.3)];
+  }
+
+  /* Glass morphism */
+  .glass {
+    backdrop-filter: blur(20px);
+    background: hsl(0 0% 100% / 0.1);
+    border: 1px solid hsl(0 0% 100% / 0.2);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(20px);
+    background: hsl(0 0% 0% / 0.1);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+}
+
+@keyframes luxuryFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes luxuryScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes luxurySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
